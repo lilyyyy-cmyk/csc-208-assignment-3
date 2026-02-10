@@ -20,10 +20,16 @@ main_title = ttk.Label(main_screen,
 # Keep the title inside the top frame; give a little vertical padding
 main_title.pack(side="top", fill="x", pady=10, padx=250)
 
-first_frame = ttk.Frame(root, style="My.TFrame", height=5)
-first_frame.pack(side="left", fill="both", pady=150, padx=100)
+first_frame = ttk.Frame(root, style="My.TFrame", width=150)
+first_frame.pack(side="left", fill="both", pady=200, padx=25)
 
-second_frame = ttk.Frame(root, style="My.TFrame", height=1)
-second_frame.pack(side="right", fill="both", padx=10, pady=10)
+second_frame = ttk.Frame(root, style="My.TFrame", width=150)
+second_frame.pack(side="left", fill="both", pady=200, padx=25)
+
+third_frame = ttk.Frame(root, style="My.TFrame", width=150)
+third_frame.pack(side="right", fill="both", pady=200, padx=25)
+
+fourth_frame = ttk.Frame(root, style="My.TFrame", width=150)
+fourth_frame.pack(side="right", fill="both", pady=200, padx=25)
 
 root.mainloop()

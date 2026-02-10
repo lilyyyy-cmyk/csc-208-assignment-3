@@ -22,14 +22,42 @@ main_title.pack(side="top", fill="x", pady=10, padx=250)
 
 first_frame = ttk.Frame(root, style="My.TFrame", width=150)
 first_frame.pack(side="left", fill="both", pady=200, padx=25)
+first_frame.pack_propagate(False)
+
+first_title = ttk.Label(first_frame,
+                        text="View all Students",
+                        background="lightpink2",
+                        font=("Impact", 14))
+first_title.pack(pady=7)
 
 second_frame = ttk.Frame(root, style="My.TFrame", width=150)
 second_frame.pack(side="left", fill="both", pady=200, padx=25)
+second_frame.pack_propagate(False)
+
+second_title = ttk.Label(second_frame,
+                        text="View all Courses",
+                        background="lightpink2",
+                        font=("Impact", 14))
+second_title.pack(pady=7)
 
 third_frame = ttk.Frame(root, style="My.TFrame", width=150)
 third_frame.pack(side="right", fill="both", pady=200, padx=25)
+third_frame.pack_propagate(False)
+
+third_title = ttk.Label(third_frame,
+                        text="Add a New \nStudent",
+                        background="lightpink2",
+                        font=("Impact", 14))
+third_title.pack(pady=7)
 
 fourth_frame = ttk.Frame(root, style="My.TFrame", width=150)
 fourth_frame.pack(side="right", fill="both", pady=200, padx=25)
+fourth_frame.pack_propagate(False)
+
+fourth_title = ttk.Label(fourth_frame,
+                        text="Add a New \nCourse",
+                        background="lightpink2",
+                        font=("Impact", 14))
+fourth_title.pack(pady=7)
 
 root.mainloop()

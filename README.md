@@ -60,7 +60,6 @@ Your program should be event-driven: Buttons trigger actions via callback functi
 * Code that is readable, organized, and reasonably structured
 
 ## Getting Started
-
 A good way to begin is to sketch your interface layout on paper. Decide:
 
 * where students and courses will be displayed

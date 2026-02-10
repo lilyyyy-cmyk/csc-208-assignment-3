@@ -30,6 +30,9 @@ first_title = ttk.Label(first_frame,
                         font=("Impact", 14))
 first_title.pack(pady=7)
 
+first_button = tk.Button(first_frame, text="View Students")
+first_button.pack(pady=25)
+
 second_frame = ttk.Frame(root, style="My.TFrame", width=150)
 second_frame.pack(side="left", fill="both", pady=200, padx=25)
 second_frame.pack_propagate(False)
@@ -39,6 +42,9 @@ second_title = ttk.Label(second_frame,
                         background="lightpink2",
                         font=("Impact", 14))
 second_title.pack(pady=7)
+
+second_button = tk.Button(second_frame, text="View Courses")
+second_button.pack(pady=25)
 
 third_frame = ttk.Frame(root, style="My.TFrame", width=150)
 third_frame.pack(side="right", fill="both", pady=200, padx=25)
@@ -50,6 +56,9 @@ third_title = ttk.Label(third_frame,
                         font=("Impact", 14))
 third_title.pack(pady=7)
 
+third_button = tk.Button(third_frame, text="Add Student")
+third_button.pack(pady=2)
+
 fourth_frame = ttk.Frame(root, style="My.TFrame", width=150)
 fourth_frame.pack(side="right", fill="both", pady=200, padx=25)
 fourth_frame.pack_propagate(False)
@@ -60,4 +69,15 @@ fourth_title = ttk.Label(fourth_frame,
                         font=("Impact", 14))
 fourth_title.pack(pady=7)
 
+fourth_button = tk.Button(fourth_frame, text="Add Course")
+fourth_button.pack(pady=2)
+
 root.mainloop()
+
+# ---------------------------------------
+
+#class Buttons:
+ #   def __init__(self, ):
+  #      self.
+
+#def view_students():

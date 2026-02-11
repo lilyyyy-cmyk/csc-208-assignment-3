@@ -133,10 +133,10 @@ class App:
         listbox.pack(fill="both", expand=True, padx=10, pady=10)
 
         for course in self.registrar.get_courses():
-            listbox.insert(tk.END, f"{course.get_title() (course.get_code())} ({course.get_code()}) - {course.enrolled}/{course.get_capacity()}")
+            listbox.insert(tk.END, f"{course.get_title()} ({course.get_code()}) - ({course.enrolled}/{course.get_capacity()})")
 
     def add_student(self):
-        popup = self.create_popup("Add Student", 300, 200)
+        popup = self.create_popup("Add Student", 300, 250)
 
         ttk.Label(popup, text="Student ID:").pack(padx=10, pady=5)
         entry2 = tk.Entry(popup)
@@ -162,7 +162,7 @@ class App:
         tk.Button(popup, text="Add", command=save_student).pack(pady=10)
 
     def add_course(self):
-        popup = self.create_popup("Add Course", 300, 200)
+        popup = self.create_popup("Add Course", 300, 250)
 
         ttk.Label(popup, text="Course Code:").pack(padx=10, pady=5)
         entry4 = tk.Entry(popup)
@@ -193,37 +193,82 @@ class App:
         tk.Button(popup, text="Add", command=save_course).pack(pady=10)
 
     def enroll_student(self):
-        self.popup5 = tk.Toplevel(self.fifth_frame)
-        self.popup5.title("Enroll Student")
-        self.popup5.geometry("400x300")
-        self.popup5.configure(bg="palegreen3")
+        popup = self.create_popup("Enroll Student", 300, 350)
 
-        ttk.Label(self.popup5, text="Enter a New Student:").pack(padx=10, pady=10)
+        ttk.Label(popup, text="Enter a New Student:").pack(padx=10, pady=15)
+        s_listbox = tk.Listbox(popup, height=5, selectmode=tk.SINGLE, exportselection=False)
+        s_listbox.pack(padx=10, pady=5)
 
-        self.entry1 = tk.Entry(self.popup5).pack(padx=10, pady=5)
+        students = self.registrar.get_students()
+        for student in students:
+            s_listbox.insert(tk.END, f"{student.get_name()} ({student.id})")
 
-        tk.Button(self.popup5, text="OK", command=self.submit_student).pack(pady=5)
+        ttk.Label(popup, text="Select Course:").pack(padx=10, pady=5)
+        c_listbox = tk.Listbox(popup, height=5, selectmode=tk.SINGLE, exportselection=False)
+        c_listbox.pack(padx=10, pady=5)
 
-    def submit_student(self):
-        text = self.entry1.get().strip()
-        if text:
-            self.listbox1.insert(tk.END, text)
-        self.popup5.destroy()
+        courses = self.registrar.get_courses()
+        for course in courses:
+            c_listbox.insert(tk.END, f"{course.get_title()} ({course.get_code()})")
+        
+        def enroll():
+            s_index = s_listbox.curselection()
+            c_index = c_listbox.curselection()
+            if s_index and c_index:
+                student = students[s_index[0]]
+                course = courses[c_index[0]]
+                try:
+                    result = self.registrar.enroll(student.id, course.get_code())
+                    if result:
+                        messagebox.showinfo(f"{student.get_name()} enrolled in {course.get_title()}")
+                        popup.destroy()
+                    else:
+                        messagebox.showerror("Error", "Enrollment failed")
+                except ValueError as e:
+                    messagebox.showerror("Error", str(e))
+            else:
+                messagebox.showwarning("Warning", "Please select a student and a course")
+
+        tk.Button(popup, text="Enroll", command=enroll).pack(pady=10)
 
     def drop_course(self):
-        self.popup6 = tk.Toplevel(self.sixth_frame)
-        self.popup6.title("Drop a Course")
-        self.popup6.geometry("400x300")
-        self.popup6.configure(bg="palegreen3")
+        popup = self.create_popup("Drop Course", 300, 250) 
 
-        ttk.Label(self.popup6, text="Enter a Student Name:").pack(padx=10, pady=10)
+        ttk.Label(popup, text="Select a Student:").pack(padx=10, pady=5)
+        s_listbox = tk.Listbox(popup, height=5, selectmode=tk.SINGLE, exportselection=False)
+        s_listbox.pack(padx=10, pady=5)
 
-        self.entry1 = tk.Entry(self.popup6).pack(padx=10, pady=5)
+        students = self.registrar.get_students()
+        for student in students:
+            s_listbox.insert(tk.END, f"{student.get_name()} ({student.id})")
 
-        tk.Button(self.popup6, text="OK", command=self.remove_course).pack(pady=5)
+        ttk.Label(popup, text="Select a Course:").pack(padx=10, pady=5)
+        c_listbox = tk.Listbox(popup, height=5, selectmode=tk.SINGLE, exportselection=False)
+        c_listbox.pack(padx=10, pady=5)
 
-    def remove_course(self):
-        text = 
+        courses = self.registrar.get_courses()
+        for course in courses:
+            c_listbox.insert(tk.END, f"{course.get_title()} ({course.get_code()})")
+
+        def drop():
+            s_index = s_listbox.curselection()
+            c_index = c_listbox.curselection()
+            if s_index and c_index:
+                student = students[s_index[0]]
+                course = courses[c_index[0]]
+                try:
+                    result = self.registrar.drop(student.id, course.get_code())
+                    if result:
+                        messagebox.showinfo(f"{student.get_name} dropped")
+                        popup.destroy()
+                    else:
+                        messagebox.showerror("Error", "Drop failed")
+                except ValueError as e:
+                    messagebox.showerror("Error", str(e))
+            else:
+                messagebox.showwarning("Warning", "Please select a student and a course")
+        
+        tk.Button(popup, text="Drop", command=drop).pack(pady=10)
 
 
 app = App(first_frame, second_frame, third_frame, fourth_frame, fifth_frame, sixth_frame)

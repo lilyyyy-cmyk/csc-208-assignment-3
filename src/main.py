@@ -133,7 +133,8 @@ class App:
         listbox.pack(fill="both", expand=True, padx=10, pady=10)
 
         for course in self.registrar.get_courses():
-            listbox.insert(tk.END, f"{course.get_title()} ({course.get_code()}) - ({course.enrolled}/{course.get_capacity()})")
+            enrolled = len(course.get_students())
+            listbox.insert(tk.END, f"{course.get_title()} ({course.get_code()}) - ({enrolled}/{course.get_capacity()})")
 
     def add_student(self):
         popup = self.create_popup("Add Student", 300, 250)
@@ -232,7 +233,7 @@ class App:
         tk.Button(popup, text="Enroll", command=enroll).pack(pady=10)
 
     def drop_course(self):
-        popup = self.create_popup("Drop Course", 300, 250) 
+        popup = self.create_popup("Drop Course", 300, 300) 
 
         ttk.Label(popup, text="Select a Student:").pack(padx=10, pady=5)
         s_listbox = tk.Listbox(popup, height=5, selectmode=tk.SINGLE, exportselection=False)
